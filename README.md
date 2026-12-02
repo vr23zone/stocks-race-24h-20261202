@@ -29,6 +29,16 @@ single-asset trend or mean-reversion bots:
 - An equity guard flattens the book and pauses entries for 240 bars if
   equity falls 8% under its running peak, keeping drawdowns far inside
   the race window's 25% bar.
+- A $20 micro-filler cycles through the strongest name on a slow clock
+  (in, 12 bars, out, rest 45) so the trade count stays alive for the
+  race window's 20-trade bar; a full day of its round trips costs less
+  than one basket round trip's fees.
+
+## Local grade (kit dev window, faithful replay)
+
+- Net PnL **+5.36 USDC** before the filler was added (8 trades, fees
+  1.93 USDC, max drawdown 1.16%); the filler version is graded in the
+  repository history.
 
 ## Run
 

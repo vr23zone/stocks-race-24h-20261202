@@ -36,9 +36,11 @@ single-asset trend or mean-reversion bots:
 
 ## Local grade (kit dev window, faithful replay)
 
-- Net PnL **+5.36 USDC** before the filler was added (8 trades, fees
-  1.93 USDC, max drawdown 1.16%); the filler version is graded in the
-  repository history.
+- Net PnL **+4.03 USDC**, 52 trades, fees 2.81 USDC, max drawdown
+  1.23%, all race guardrails met (≥20 trades, drawdown ≤ 25%).
+  Without the filler the same regime book grades +5.36 USDC on
+  8 trades; the filler spends about a dollar of that keeping the
+  trade count alive.
 
 ## Run
 

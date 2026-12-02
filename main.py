@@ -31,11 +31,13 @@ import makefun_bars
 
 SYMBOLS = ("NVDAX", "QQQX", "SPYX", "TSLAX")
 
-SLOW = 240              # basket SMA length in bars (the regime line)
+SLOW = 180              # basket SMA length in bars (the regime line)
 SLOPE_LAG = 30          # the SMA must be higher than this many bars ago
-ENTRY_PAD = 0.0005      # basket must clear its SMA by 5 bps to enter
+ENTRY_PAD = 0.001       # basket must clear its SMA by 10 bps to enter
+EXIT_PAD = 0.005        # ... and fall 50 bps under it to leave: wide
+                        # hysteresis, so noise around the line is ignored
 SLICE = 0.24            # target weight per symbol while IN
-TRAIL = 0.012           # exit when the basket gives back 1.2% from its peak
+TRAIL = 0.02            # exit when the basket gives back 2% from its peak
 COOLDOWN = 60           # bars the book sits out after an exit
 MIN_TRADE = 20_000_000  # smallest order worth its fee: $20 in quote units
 SLIP = 100              # max_slippage_bps sent with every order
@@ -122,7 +124,7 @@ def on_batch(state, batch):
     if in_market:
         if idx > basket_peak:
             basket_peak = idx
-        if idx < sma_now or idx < basket_peak * (1.0 - TRAIL):
+        if idx < sma_now * (1.0 - EXIT_PAD) or idx < basket_peak * (1.0 - TRAIL):
             _exit(state, orders, state.seq)
         return orders
 
